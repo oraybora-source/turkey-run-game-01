@@ -39,26 +39,40 @@ export function applyShot(freshState, params) {
     // Kitchen, mid-jump over a carving knife, Bram right behind with "!".
     // Frozen: the staged run does not keep playing, so the screenshot shows
     // exactly the planned numbers (640 m, score 790, 2 lives).
+    // POLISH 29 Nov 2026 (Gas Kevin 05:43 WIB): the knife's staged screenX
+    // was 378 — 78 px ahead of Tom, so the old cover showed Tom floating
+    // BESIDE the knife, not jumping OVER it. screenX now equals Tom's x, so
+    // the blade sits directly under Tom's body: the jump-over-knife moment
+    // the concept promised. STAGING ONLY — no number, seed or gameplay
+    // value changed; the knife's staged distance (646 m) is untouched.
+    // ROUND 3: Tom staged further right (turkey.x 300 → 420, inside the
+    // real 180–520 range) because the round-2 critic verdict was that the
+    // action occupied only ~15% of the frame at the far left. The cluster
+    // scale in render.js (1.5x about Tom) does the enlarging; this x moves
+    // the cluster centre-left (~24% of the frame). Corn screenX moved with
+    // Tom (540 → 520, 700 → 620) so neither cob collides with the oven
+    // after scaling; their staged distances (660/690 m) are untouched.
     state.mode = 'RUN';
     state.frozen = true;
     state.distance = 640;
     state.cornCount = 6;
     state.nearMiss = 0;
     state.turkey.lives = 2;
+    state.turkey.x = 420;
     state.turkey.y = 560 - 70;
     state.turkey.jumping = true;
     state.turkey.vy = -120;
     state.farmer.gap = 120;
     state.farmer.mode = 'CHASE';
     state.obstacles.list = [
-      { distance: 646, x: 330, kind: 'knife', passed: false, minDx: 40, nearMiss: false, screenX: 378 },
+      { distance: 646, x: 330, kind: 'knife', passed: false, minDx: 40, nearMiss: false, screenX: 420 },
       { distance: 700, x: 420, kind: 'oven', passed: false, minDx: 200, nearMiss: false, screenX: 820 },
       { distance: 590, x: 250, kind: 'fence', passed: true, minDx: 120, nearMiss: false, screenX: -150 },
     ];
     state.obstacles.nextDistance = 720;
     state.corn.list = [
-      { distance: 660, x: 380, taken: false, screenX: 540 },
-      { distance: 690, x: 300, taken: false, screenX: 700 },
+      { distance: 660, x: 380, taken: false, screenX: 520 },
+      { distance: 690, x: 300, taken: false, screenX: 620 },
     ];
     // One cupboard ahead on the right, clear of Bram: the hook stays visible
     // in the cover shot without the farmer standing inside the cupboard.
